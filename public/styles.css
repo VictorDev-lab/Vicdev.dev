@@ -1,4 +1,6 @@
-/* Base Reset & Fonts */
+/* ================================
+   Base Reset & Typography
+================================== */
 body {
   margin: 0;
   padding: 2rem;
@@ -8,7 +10,6 @@ body {
   line-height: 1.6;
 }
 
-/* Typography */
 h1 {
   font-size: 3rem;
   color: #5c3a21;
@@ -22,7 +23,45 @@ h2 {
   padding-bottom: 0.3rem;
 }
 
-/* Hero Section */
+/* ================================
+   Layout: Header & Navigation
+================================== */
+.site-header {
+  background-color: #f3e5dc;
+  padding: 1rem 2rem;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+.navbar {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.navbar a {
+  color: #5c3a21;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.2s ease;
+}
+
+.navbar a:hover {
+  color: #a85c3a;
+}
+
+.site-footer {
+  text-align: center;
+  margin-top: 4rem;
+  padding: 2rem 0;
+  font-size: 0.9rem;
+  color: #7a5c4f;
+  border-top: 1px solid #e6dcd2;
+}
+
+/* ================================
+   Hero Section
+================================== */
 .hero {
   text-align: center;
   margin-bottom: 4rem;
@@ -33,7 +72,9 @@ h2 {
   color: #7a5c4f;
 }
 
-/* Projects */
+/* ================================
+   Projects Section
+================================== */
 .projects {
   margin-top: 3rem;
 }
@@ -43,7 +84,7 @@ h2 {
   border-left: 6px solid #d8a373;
   padding: 1.25rem;
   margin: 1.5rem 0;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   border-radius: 10px;
   transition: transform 0.2s ease;
 }
@@ -62,7 +103,9 @@ h2 {
   color: #a85c3a;
 }
 
-/* Skills */
+/* ================================
+   Skills Section
+================================== */
 .skills ul {
   list-style: none;
   padding: 0;
@@ -79,7 +122,9 @@ h2 {
   font-size: 0.95rem;
 }
 
-/* Links */
+/* ================================
+   Links
+================================== */
 a {
   color: #5c3a21;
   text-decoration: none;
@@ -90,7 +135,9 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Contact Section */
+/* ================================
+   Contact Section
+================================== */
 .contact {
   margin-top: 4rem;
 }
@@ -98,4 +145,211 @@ a:hover {
 .contact a {
   color: #5c3a21;
   text-decoration: underline;
+}
+
+/* ================================
+   Stocks Section
+================================== */
+.stocks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.stock-card,
+.stock-widget {
+  background: #f5f5f5;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+  border-left: 5px solid #d8a373;
+}
+
+.stock-card:hover,
+.stock-widget:hover {
+  transform: translateY(-4px);
+}
+
+.stock-widget h3 {
+  color: #5c3a21;
+}
+
+.stock-widget ul {
+  padding-left: 1rem;
+  list-style: circle;
+}
+
+.stock-charts {
+  margin-top: 4rem;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.change {
+  font-weight: bold;
+}
+
+.positive {
+  color: #1f9d55;
+}
+
+.negative {
+  color: #e3342f;
+}
+
+.neutral {
+  color: #6c757d;
+}
+
+.disclaimer {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+/* ================================
+   Crypto Section
+================================== */
+.crypto-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.crypto-widget {
+  background: #fff8f2;
+  padding: 1.5rem;
+  border-left: 5px solid #c29265;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.crypto-widget h3 {
+  color: #5c3a21;
+}
+
+.crypto-widget ul {
+  padding-left: 1rem;
+  list-style: circle;
+}
+
+.crypto-charts {
+  margin-top: 4rem;
+}
+
+/* ================================
+   About: Gate & Resume
+================================== */
+.about-gate {
+  max-width: 600px;
+  margin: 2rem auto;
+  text-align: center;
+  padding: 2rem;
+  background: #fff8f2;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.about-gate h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #5c3a21;
+}
+
+.about-gate p {
+  font-size: 1.1rem;
+  color: #7a5c4f;
+  margin-bottom: 1.5rem;
+}
+
+.about-gate form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.about-gate input[type="password"] {
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #d8a373;
+  border-radius: 4px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.about-gate button {
+  padding: 0.75rem 1.5rem;
+  background: #d8a373;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.about-gate button:hover {
+  background: #a85c3a;
+}
+
+.about-resume {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.about-resume header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.about-resume h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.about-resume section {
+  margin-top: 2rem;
+}
+
+.about-resume h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.about-resume p {
+  font-size: 1.1rem;
+  color: #3b2f2f;
+}
+
+.about-resume ul {
+  padding-left: 1.2rem;
+  list-style: none;
+}
+
+.about-resume li {
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+}
+
+.about-resume a {
+  color: #007acc;
+  text-decoration: none;
+}
+
+/* ================================
+   Utility Classes
+================================== */
+.page-section {
+  padding: 2rem;
 }
