@@ -1,14 +1,46 @@
 <div class="hero">
   <div class="hero-text">
-    <h1>Welcome to <span id="typed-text"></span></h1>
-    <p>Your future starts here.</p>
+    <h1><%= title %> <span id="typed-text"></span></h1>
+    <p><%= message %></p>
     <a href="#" class="btn">Get Started</a>
   </div>
+
   <div class="hero-img">
     <img src="/images/tech.svg" alt="Tech illustration">
   </div>
 </div>
 
 <script>
-  // Typed animation script here...
+  const phrases = ['Cabels', 'Innovation', 'Possibility'];
+  let i = 0, j = 0, isDeleting = false, currentPhrase = [];
+
+  function typeLoop() {
+    const typedText = document.getElementById('typed-text');
+    if (!typedText) return;
+
+    typedText.innerHTML = currentPhrase.join('');
+
+    if (!isDeleting && j < phrases[i].length) {
+      currentPhrase.push(phrases[i][j++]);
+    } else if (isDeleting && j > 0) {
+      currentPhrase.pop();
+      j--;
+    }
+
+    if (j === phrases[i].length && !isDeleting) {
+      isDeleting = true;
+      setTimeout(typeLoop, 1500);
+      return;
+    }
+
+    if (j === 0 && isDeleting) {
+      isDeleting = false;
+      i = (i + 1) % phrases.length;
+    }
+
+    const speed = isDeleting ? 50 : 100;
+    setTimeout(typeLoop, speed);
+  }
+
+  document.addEventListener('DOMContentLoaded', typeLoop);
 </script>
