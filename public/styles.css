@@ -1,0 +1,101 @@
+/* Base Reset & Fonts */
+body {
+  margin: 0;
+  padding: 2rem;
+  font-family: 'Georgia', serif;
+  background-color: #fdf6f0;
+  color: #3b2f2f;
+  line-height: 1.6;
+}
+
+/* Typography */
+h1 {
+  font-size: 3rem;
+  color: #5c3a21;
+  margin-bottom: 0.2em;
+}
+
+h2 {
+  color: #d8a373;
+  border-bottom: 2px solid #d8a373;
+  margin-top: 2.5rem;
+  padding-bottom: 0.3rem;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  color: #7a5c4f;
+}
+
+/* Projects */
+.projects {
+  margin-top: 3rem;
+}
+
+.project-card {
+  background: #ffffff;
+  border-left: 6px solid #d8a373;
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  border-radius: 10px;
+  transition: transform 0.2s ease;
+}
+
+.project-card:hover {
+  transform: scale(1.01);
+}
+
+.project-card h3 {
+  margin-top: 0;
+}
+
+.project-card a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: #a85c3a;
+}
+
+/* Skills */
+.skills ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skills li {
+  background: #fff3e0;
+  padding: 0.5rem 1rem;
+  border-left: 5px solid #d8a373;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+/* Links */
+a {
+  color: #5c3a21;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Contact Section */
+.contact {
+  margin-top: 4rem;
+}
+
+.contact a {
+  color: #5c3a21;
+  text-decoration: underline;
+}
