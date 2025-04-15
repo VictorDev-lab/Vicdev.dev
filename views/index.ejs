@@ -1,46 +1,40 @@
-<div class="hero">
-  <div class="hero-text">
-    <h1><%= title %> <span id="typed-text"></span></h1>
-    <p><%= message %></p>
-    <a href="#" class="btn">Get Started</a>
+<section class="hero">
+  <h1>Victor Dev</h1>
+  <p>Full Stack Developer & Creative Technologist</p>
+</section>
+
+<section class="about">
+  <h2>About Me</h2>
+  <p>I build websites like I brew coffee — bold, smooth, and with just the right touch of magic.</p>
+</section>
+
+<section class="skills">
+  <section class="projects">
+  <h2>Projects</h2>
+
+  <div class="project-card">
+    <h3>💡 Cabels</h3>
+    <p>Clean one-pager for my future-ready dev work. Built with Express & EJS.</p>
+    <a href="https://your-live-link.com" target="_blank">View Live</a>
+    <a href="/about">Read more about me →</a>
+
   </div>
 
-  <div class="hero-img">
-    <img src="/images/tech.svg" alt="Tech illustration">
-  </div>
-</div>
+  <!-- Add more projects here -->
+</section>
 
-<script>
-  const phrases = ['Cabels', 'Innovation', 'Possibility'];
-  let i = 0, j = 0, isDeleting = false, currentPhrase = [];
+  <h2>Skills</h2>
+  <ul>
+    <li>JavaScript</li>
+    <li>Node.js</li>
+    <li>Express</li>
+    <li>EJS</li>
+    <li>HTML/CSS</li>
+  </ul>
+</section>
 
-  function typeLoop() {
-    const typedText = document.getElementById('typed-text');
-    if (!typedText) return;
-
-    typedText.innerHTML = currentPhrase.join('');
-
-    if (!isDeleting && j < phrases[i].length) {
-      currentPhrase.push(phrases[i][j++]);
-    } else if (isDeleting && j > 0) {
-      currentPhrase.pop();
-      j--;
-    }
-
-    if (j === phrases[i].length && !isDeleting) {
-      isDeleting = true;
-      setTimeout(typeLoop, 1500);
-      return;
-    }
-
-    if (j === 0 && isDeleting) {
-      isDeleting = false;
-      i = (i + 1) % phrases.length;
-    }
-
-    const speed = isDeleting ? 50 : 100;
-    setTimeout(typeLoop, speed);
-  }
-
-  document.addEventListener('DOMContentLoaded', typeLoop);
-</script>
+<section class="contact">
+  <h2>Let’s Work Together</h2>
+  <p>Email: vicdev19@gmail.com</p>
+  <p>GitHub: <a href="https://github.com/VictorDev-lab">VictorDev-lab</a></p>
+</section>
