@@ -20,36 +20,32 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   function showError() {
-    weatherContainer.innerHTML = `<p>❌ Unable to load weather data</p>`;
+    weatherContainer.innerHTML = `<p>❌ Weather unavailable</p>`;
   }
 
-  function fetchWeather(lat, lon) {
-    const apiKey = 'ee48474b46852854b5c883845df69e6c';
-    const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`;
-
-    fetch(url)
-      .then(response => response.json())
-      .then(data => {
-        const temp = data.main.temp;
-        const city = data.name;
-        showWeather(temp, city);
-      })
-      .catch(err => {
-        console.error(err);
-        showError();
-      });
+  async function fetchWeather(lat, lon) {
+    try {
+      const apiKey = 'ee48474b46852854b5c883845df69e6c';
+      const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`;
+      const response = await fetch(url);
+      const data = await response.json();
+      const temp = data.main.temp;
+      const city = data.name;
+      showWeather(temp, city);
+    } catch (err) {
+      console.error(err);
+      showError();
+    }
   }
 
   function getLocation() {
     showLoading();
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const { latitude, longitude } = position.coords;
-          fetchWeather(latitude, longitude);
+        (pos) => {
+          fetchWeather(pos.coords.latitude, pos.coords.longitude);
         },
-        (error) => {
-          console.error('Geolocation error:', error);
+        () => {
           showError();
         }
       );

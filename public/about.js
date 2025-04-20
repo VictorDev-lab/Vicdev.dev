@@ -4,51 +4,38 @@ document.addEventListener("DOMContentLoaded", function () {
   if (aboutLink) {
     aboutLink.addEventListener("click", function (e) {
       e.preventDefault();
+      if (document.getElementById("prompt-container")) return;
 
-      // Check if prompt is already open
-      if (document.getElementById("xp-prompt-container")) return;
-
-      const promptBox = `
-        <div class="xp-prompt-backdrop" id="xp-prompt-container">
-          <div class="xp-prompt">
-            <div class="xp-titlebar">
-              <span class="xp-icon">🔐</span>
-              <span class="xp-title">Windows XP Security</span>
-            </div>
-            <div class="xp-content">
-              <p>Enter access code to view the About page:</p>
-              <input type="password" id="xp-code-input" class="xp-input" placeholder="••••••">
-              <div class="xp-buttons">
-                <button onclick="submitCode()">OK</button>
-                <button onclick="cancelCode()">Cancel</button>
-              </div>
+      const modal = `
+        <div id="prompt-container" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:1000;">
+          <div style="background:#fff;padding:20px;border-radius:8px;max-width:300px;text-align:center;">
+            <h3>🔐 Enter Access Code</h3>
+            <input type="password" id="access-input" style="margin:10px 0;padding:5px;width:90%;" placeholder="2003" />
+            <div>
+              <button onclick="submitAccessCode()" style="margin-right:10px;">OK</button>
+              <button onclick="cancelAccessCode()">Cancel</button>
             </div>
           </div>
         </div>
       `;
 
-      document.body.insertAdjacentHTML('beforeend', promptBox);
-      setTimeout(() => {
-        document.getElementById('xp-code-input').focus();
-      }, 100);
+      document.body.insertAdjacentHTML("beforeend", modal);
+      document.getElementById("access-input").focus();
     });
   }
 });
 
-window.submitCode = function () {
-  const code = document.getElementById("xp-code-input").value;
-  const container = document.getElementById("xp-prompt-container");
-
+window.submitAccessCode = function () {
+  const code = document.getElementById("access-input").value;
+  document.getElementById("prompt-container").remove();
   if (code === "2003") {
-    container.remove();
     window.location.href = "/about?code=2003";
   } else {
-    alert("Access Denied.\nIncorrect security code.");
-    container.remove();
+    alert("❌ Access Denied.");
   }
 };
 
-window.cancelCode = function () {
-  const container = document.getElementById("xp-prompt-container");
+window.cancelAccessCode = function () {
+  const container = document.getElementById("prompt-container");
   if (container) container.remove();
 };

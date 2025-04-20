@@ -3,15 +3,9 @@ const app = express();
 const expressLayouts = require('express-ejs-layouts');
 const path = require('path');
 const fileUpload = require('express-fileupload');
-
-// Configure middleware FIRST
 app.use(fileUpload());
 app.use(expressLayouts);
-
-// Single static files configuration
 app.use(express.static(path.join(__dirname, 'public')));
-
-// Set view engine
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.set('layout', 'layout');
@@ -29,15 +23,13 @@ app.get('/', (req, res) => {
 // About route with access code protection
 app.get('/about', (req, res) => {
   const accessCode = req.query.code;
-
   if (accessCode === '2003') {
-    res.render('about', {
-      title: 'About Victor'
-    });
+    res.render('about', { title: 'About Victor' });
   } else {
     res.redirect('/');
   }
 });
+
 
 // Stocks route (Ensure you have stocks.ejs file in the views folder)
 app.get('/stocks', (req, res) => {
