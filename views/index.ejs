@@ -1,40 +1,101 @@
-<section class="hero">
-  <h1>Victor Dev</h1>
-  <p>Full Stack Developer & Creative Technologist</p>
-</section>
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Victor Dev</title>
+  <!-- Link your stylesheet -->
+  <link rel="stylesheet" href="/css/index.css">
+</head>
+<body>
 
-<section class="about">
-  <h2>About Me</h2>
-  <p>I build websites like I brew coffee — bold, smooth, and with just the right touch of magic.</p>
-</section>
+  <!-- Hero -->
+  <header class="site-header">
+    <div class="hero">
+      <h1>Victor Dev</h1>
+      <p>Full Stack Developer &amp; Creative Technologist</p>
+      <p>About page has to be acsessd from the Home page</p>
+    </div>
 
-<section class="skills">
-  <section class="projects">
-  <h2>Projects</h2>
+    </nav>
+  </header>
 
-  <div class="project-card">
-    <h3>💡 Cabels</h3>
-    <p>Clean one-pager for my future-ready dev work. Built with Express & EJS.</p>
-    <a href="https://your-live-link.com" target="_blank">View Live</a>
-    <a href="/about">Read more about me →</a>
+  <!-- Dashboard Boxes -->
+  <section class="dashboard-grid">
+    <!-- Stocks -->
+    <div class="dashboard-box">
+      <h3>📈 Check My Stock Portfolio</h3>
+      <p>Track my investment portfolio performance.</p>
+      <a href="/stocks" class="card-link">Explore Stocks →</a>
+    </div>
+    <!-- Weather -->
+    <div class="dashboard-box">
+      <h3>⛅ Local Weather</h3>
+      <div class="weather-data">
+        <div class="weather-loading">
+          <div class="weather-spinner"></div>
+          <p>Loading weather...</p>
+        </div>
+      </div>
+    </div>
+    <!-- Crypto -->
+    <div class="dashboard-box">
+      <h3>₿ Crypto Investments</h3>
+      <p>
+        Fully machine‑driven investments.<br>
+        Automated buy/sell signals, AI integration coming soon.
+      </p>
+      <a href="/crypto" class="card-link">View Crypto →</a>
+    </div>
+  </section>
 
-  </div>
+  <!-- Projects -->
+  <section class="projects page-section">
+    <h2>Projects</h2>
+    <div class="project-card">
+      <h3>💡 Keyboards</h3>
+      <p>Love to build Keyboards and if your inn need of one check out my <a href="https://your-live-link.com" target="_blank">SHOP</a>
+       <p><a href="/about">Read more about me →</a></p>
+    </div>
+  </section>
+    <div class="project-card">
+      <h3>💡 Drone</h3>
+      <p>Future project: Drone
 
-  <!-- Add more projects here -->
-</section>
+       <li><a href="https://www.instructables.com/DIY-FPV-Racing-Drone/">Read more about Drone →</a></li>
+    </div>
+  </section>
+  </section>
+    <div class="project-card">
+      <h3>💡 Smart Mirror</h3>
+      <p>I personally think this is super cool, and with today’s tech it shouldn’t be a problem to build your own.
+       <li><a href="https://www.raspberrypi.com/tutorials/how-to-build-a-super-slim-smart-mirror/">Read more about Mirrors i guess. →</a></li>
+    </div>
 
-  <h2>Skills</h2>
-  <ul>
-    <li>JavaScript</li>
-    <li>Node.js</li>
-    <li>Express</li>
-    <li>EJS</li>
-    <li>HTML/CSS</li>
-  </ul>
-</section>
 
-<section class="contact">
-  <h2>Let’s Work Together</h2>
-  <p>Email: vicdev19@gmail.com</p>
-  <p>GitHub: <a href="https://github.com/VictorDev-lab">VictorDev-lab</a></p>
-</section>
+  <!-- Skills -->
+  <section class="skills page-section">
+    <h2>Skills</h2>
+    <ul>
+      <li>JavaScript</li>
+      <li>Node.js</li>
+      <li>Express</li>
+      <li>EJS</li>
+      <li>HTML/CSS</li>
+    </ul>
+  </section>
+
+  <!-- Contact / Footer -->
+  <footer class="site-footer page-section">
+    <section class="contact">
+      <h2>Let’s Work Together</h2>
+      <p>Email: vicdev19@gmail.com</p>
+      <p>GitHub: <a href="https://github.com/VictorDev-lab" target="_blank">VictorDev-lab</a></p>
+    </section>
+    <p>© 2025 Victor Dev. All rights reserved.</p>
+
+</footer>
+<script src="/weather.js"></script>
+<script src="/about.js"></script>
+</body>
+</html>
