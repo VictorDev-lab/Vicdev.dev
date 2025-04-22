@@ -3,9 +3,13 @@ const app = express();
 const expressLayouts = require('express-ejs-layouts');
 const path = require('path');
 const fileUpload = require('express-fileupload');
+
 app.use(fileUpload());
 app.use(expressLayouts);
+
+// Serve static files from the 'public' directory
 app.use(express.static(path.join(__dirname, 'public')));
+
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.set('layout', 'layout');
@@ -29,7 +33,6 @@ app.get('/about', (req, res) => {
     res.redirect('/');
   }
 });
-
 
 // Stocks route (Ensure you have stocks.ejs file in the views folder)
 app.get('/stocks', (req, res) => {

@@ -1,52 +1,103 @@
-<section class="hero">
-  <h1>🚀 Crypto Corner</h1>
-  <p class="tagline">Tracking the digital brew — one block at a time 🧱</p>
-</section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Victor Dev</title>
 
-<section class="crypto-list">
-  <div class="crypto-widget">
-    <h3>🪙 Top Coins</h3>
+  <!-- Link your stylesheet -->
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <!-- Your existing content here... -->
+  <header class="site-header">
+    <div class="hero">
+      <h1>Victor Dev</h1>
+      <p>Full Stack Developer &amp; Creative Technologist</p>
+      <p>Have Fun</p>
+    </div>
+  </header>
+
+  <!-- Dashboard Boxes -->
+  <section class="dashboard-grid">
+    <!-- Stocks -->
+    <div class="dashboard-box">
+      <h3>📈 Check My Stock Portfolio</h3>
+      <p>Track my investment portfolio performance.</p>
+      <a href="/stocks" class="card-link">Explore Stocks →</a>
+    </div>
+    <!-- Weather -->
+    <div class="dashboard-box">
+      <h3>⛅ Local Weather</h3>
+      <div class="weather-data">
+        <div class="weather-loading">
+          <div class="weather-spinner"></div>
+          <p>Loading weather...</p>
+        </div>
+      </div>
+    </div>
+    <!-- Crypto -->
+    <div class="dashboard-box">
+      <h3>₿ Crypto Investments</h3>
+      <p>
+        Fully machine‑driven investments.<br>
+        Automated buy/sell signals, AI integration coming soon.
+      </p>
+      <a href="/crypto" class="card-link">View Crypto →</a>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="projects page-section">
+    <h2>Projects</h2>
+    <div class="project-card">
+      <h3>💡 Keyboards</h3>
+      <p>Love to build Keyboards and if you're in need of one, check out my <a href="https://your-live-link.com" target="_blank">SHOP</a></p>
+      <p><a href="#" id="about-link">Read more about me →</a></p>
+    </div>
+
+    <div class="project-card">
+      <h3>💡 Drone</h3>
+      <p>Future project: Drone</p>
+      <ul>
+        <li><a href="https://www.instructables.com/DIY-FPV-Racing-Drone/">Read more about Drone →</a></li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <h3>💡 Smart Mirror</h3>
+      <p>I personally think this is super cool, and with today’s tech, it shouldn’t be a problem to build your own.</p>
+      <ul>
+        <li><a href="https://www.raspberrypi.com/tutorials/how-to-build-a-super-slim-smart-mirror/">Read more about Smart Mirror →</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="skills page-section">
+    <h2>Skills</h2>
     <ul>
-      <li>BTC – Bitcoin</li>
-      <li>ETH – Ethereum</li>
-      <li>BNB – Binance Coin</li>
-      <li>SOL – Solana</li>
-      <li>ADA – Cardano</li>
-      <li>AVAX – Avalanche</li>
+      <li>JavaScript</li>
+      <li>Node.js</li>
+      <li>Express</li>
+      <li>EJS</li>
+      <li>HTML/CSS</li>
     </ul>
-  </div>
+  </section>
 
-  <div class="crypto-widget">
-    <h3>📈 Altcoins I'm Watching</h3>
-    <ul>
-      <li>VRA – Verasity</li>
-      <li>RNDR – Render Token</li>
-      <li>MATIC – Polygon</li>
-      <li>ALGO – Algorand</li>
-    </ul>
-  </div>
-</section>
+  <footer class="site-footer page-section">
+    <section class="contact">
+      <h2>Let’s Work Together</h2>
+      <p>Email: vicdev19@gmail.com</p>
+      <p>GitHub: <a href="https://github.com/VictorDev-lab" target="_blank">VictorDev-lab</a></p>
+    </section>
+    <p>© 2025 Victor Dev. All rights reserved.</p>
+  </footer>
 
-<section class="crypto-charts">
-  <h2>📉 Live Charts</h2>
-
-  <div class="tradingview-widget-container">
-    <div class="tradingview-widget-container__widget"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-      {
-        "symbols"; [
-          { "proName": "CRYPTO:BTCUSD", "title": "Bitcoin" },
-          { "proName": "CRYPTO:ETHUSD", "title": "Ethereum" },
-          { "proName": "CRYPTO:BNBUSDT", "title": "BNB" },
-          { "proName": "CRYPTO:SOLUSD", "title": "Solana" },
-          { "proName": "CRYPTO:MATICUSD", "title": "Polygon" },
-          { "proName": "CRYPTO:AVAXUSD", "title": "Avalanche" }
-        ],
-        "colorTheme"; "light",
-        "isTransparent"; false,
-        "displayMode"; "adaptive",
-        "locale"; "en"
-      }
-    </script>
-  </div>
-</section>
+  <!-- Scripts -->
+  <!-- Corrected path to weather.js -->
+  <script src="/wheather.js" defer></script> <!-- Ensure weather.js is in public folder -->
+  <script src="/about.js" defer></script>
+</body>
+</html>
