@@ -50,6 +50,7 @@ app.get('/crypto', (req, res) => {
   });
 });
 
+
 // Additional routes can go here as needed
 // For example, the CV download route (if relevant):
 app.get('/files/vicdev.docx', (req, res) => {
