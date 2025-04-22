@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <div id="prompt-container" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:1000;">
           <div style="background:#fff;padding:20px;border-radius:8px;max-width:300px;text-align:center;">
             <h3>🔐 Enter Access Code</h3>
-            <input type="password" id="access-input" style="margin:10px 0;padding:5px;width:90%;" placeholder="2003" />
+            <input type="password" id="access-input" style="margin:10px 0;padding:5px;width:90%;" placeholder="???" />
             <div>
               <button onclick="submitAccessCode()" style="margin-right:10px;">OK</button>
               <button onclick="cancelAccessCode()">Cancel</button>
