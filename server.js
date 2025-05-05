@@ -1,11 +1,16 @@
+require('dotenv').config(); // Load environment variables
+
 const express = require('express');
 const app = express();
 const expressLayouts = require('express-ejs-layouts');
 const path = require('path');
 const fileUpload = require('express-fileupload');
+const db = require('./db'); // Import the MySQL pool
 
 app.use(fileUpload());
 app.use(expressLayouts);
+app.use(express.json()); // For parsing JSON in POST requests
+app.use(express.urlencoded({ extended: true })); // For form data
 
 // Serve static files from the 'public' directory
 app.use(express.static(path.join(__dirname, 'public')));
@@ -14,9 +19,8 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.set('layout', 'layout');
 
-// Routes (make sure these are added in the correct order)
+// Routes
 
-// Home route
 app.get('/', (req, res) => {
   res.render('index', {
     title: 'Welcome to VicDev',
@@ -24,7 +28,6 @@ app.get('/', (req, res) => {
   });
 });
 
-// About route with access code protection
 app.get('/about', (req, res) => {
   const accessCode = req.query.code;
   if (accessCode === '2003') {
@@ -34,7 +37,6 @@ app.get('/about', (req, res) => {
   }
 });
 
-// Stocks route (Ensure you have stocks.ejs file in the views folder)
 app.get('/stocks', (req, res) => {
   res.render('stocks', {
     title: 'Stocks Portfolio',
@@ -42,7 +44,6 @@ app.get('/stocks', (req, res) => {
   });
 });
 
-// Crypto route (Ensure you have crypto.ejs file in the views folder)
 app.get('/crypto', (req, res) => {
   res.render('crypto', {
     title: 'Crypto Portfolio',
@@ -50,16 +51,23 @@ app.get('/crypto', (req, res) => {
   });
 });
 
-
-// Additional routes can go here as needed
-// For example, the CV download route (if relevant):
 app.get('/files/vicdev.docx', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'files', 'vicdev.docx'));
 });
 
-// Start the server
+// ✅ Example test route to check DB connection
+app.get('/participants', async (req, res) => {
+  try {
+    const [rows] = await db.query('SELECT * FROM participants');
+    res.json(rows);
+  } catch (err) {
+    console.error('Error fetching participants:', err);
+    res.status(500).send('Database error');
+  }
+});
+
+// Start server
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
- 
