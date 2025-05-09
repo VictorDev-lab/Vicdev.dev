@@ -54,17 +54,15 @@ app.get('/crypto', (req, res) => {
 app.get('/files/vicdev.docx', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'files', 'vicdev.docx'));
 });
+// Route imports
+const participantRoutes = require('./routes/participants');
+const homeRoutes = require('./routes/home');
+const workRoutes = require('./routes/work');
 
-// ✅ Example test route to check DB connection
-app.get('/participants', async (req, res) => {
-  try {
-    const [rows] = await db.query('SELECT * FROM participants');
-    res.json(rows);
-  } catch (err) {
-    console.error('Error fetching participants:', err);
-    res.status(500).send('Database error');
-  }
-});
+// Use route modules
+app.use('/api', participantRoutes);
+app.use('/api', homeRoutes);
+app.use('/api', workRoutes);
 
 // Start server
 const PORT = process.env.PORT || 3000;
