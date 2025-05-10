@@ -8,6 +8,7 @@ router.get('/work', async (req, res) => {
     const [rows] = await db.query('SELECT * FROM work');
     res.json(rows);
   } catch (err) {
+    console.log('error', err)
     res.status(500).send('Database error');
   }
 });

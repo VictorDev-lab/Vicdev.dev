@@ -6,6 +6,10 @@ const expressLayouts = require('express-ejs-layouts');
 const path = require('path');
 const fileUpload = require('express-fileupload');
 const db = require('./db'); // Import the MySQL pool
+db.query('SELECT 1')
+  .then(() => console.log('✅ Database connected'))
+  .catch((err) => console.error('❌ DB connection failed:', err));
+
 
 app.use(fileUpload());
 app.use(expressLayouts);

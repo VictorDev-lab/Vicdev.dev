@@ -13,7 +13,7 @@ router.get('/participants', async (req, res) => {
   }
 });
 
-// GET én participant 
+// GET en participant 
 router.get('/participants/:email', async (req, res) => {
   try {
     const [rows] = await db.query('SELECT * FROM participants WHERE email = ?', [req.params.email]);
