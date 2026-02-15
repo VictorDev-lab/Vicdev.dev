@@ -1,25 +1,35 @@
 <section class="page-section">
-  <h1><%= title %></h1>
+  <h1>Market Snapshot</h1>
 
   <div class="stocks-grid">
-    <div class="stock-card">
-      <h3>Apple (AAPL)</h3>
-      <p class="price">$176.10</p>
-      <p class="change positive">+1.23%</p>
+    <div class="tv-box">
+      <div id="tv-eqnr"></div>
     </div>
-    <div class="stock-card">
-      <h3>Microsoft (MSFT)</h3>
-      <p class="price">$322.00</p>
-      <p class="change neutral">0.00%</p>
+    <div class="tv-box">
+      <div id="tv-lmt"></div>
     </div>
-    <div class="stock-card">
-      <h3>Tesla (TSLA)</h3>
-      <p class="price">$241.12</p>
-      <p class="change negative">-2.15%</p>
+    <div class="tv-box">
+      <div id="tv-phg"></div>
     </div>
-  </div>
-
-  <div class="disclaimer">
-    <p>Prices are static for demo purposes and its not a portfolio i would recomend.</p>
   </div>
 </section>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+  function loadMini(symbol, container) {
+    new TradingView.MiniWidget({
+      symbol: symbol,
+      container_id: container,
+      locale: "en",
+      dateRange: "12M",
+      colorTheme: "dark",
+      isTransparent: true,
+      autosize: true,
+      largeChartUrl: ""
+    });
+  }
+
+  loadMini("NYSE:EQNR", "tv-eqnr");
+  loadMini("NYSE:LMT", "tv-lmt");
+  loadMini("NYSE:PHG", "tv-phg");
+</script>
