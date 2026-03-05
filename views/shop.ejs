@@ -1,0 +1,151 @@
+<section class="shop-hero">
+  <h1>⌨️ The Keyboard Shop</h1>
+  <p>Premium switches, cases & accessories for enthusiasts.</p>
+</section>
+
+<section class="shop-section">
+  <% if (products.length === 0) { %>
+    <div class="empty-shop">
+      <div class="empty-shop-icon">📭</div>
+      <h2>No Products Available</h2>
+      <p>Check back soon for new keyboard gear!</p>
+      <a href="/" class="btn-primary">Back to Home</a>
+    </div>
+  <% } else { %>
+    <div class="shop-grid">
+    <% products.forEach(product => { %>
+      <a href="/product/<%= product.id %>" class="shop-card">
+        <div class="shop-card-img">
+          <% if (product.image_url) { %>
+            <img src="<%= product.image_url %>" alt="<%= product.name %>"
+                 onerror="this.onerror=null;this.style.display='none';this.parentNode.innerHTML='<div class=\'shop-card-placeholder\'>⌨️</div>'" />
+          <% } else { %>
+            <div class="shop-card-placeholder">⌨️</div>
+          <% } %>
+        </div>
+        <div class="shop-card-body">
+          <span class="shop-badge"><%= product.type %></span>
+          <h3><%= product.name %></h3>
+          <div class="shop-card-meta">
+            <span>🔊 <%= product.sound_profile %></span>
+            <span>📐 <%= product.layout_support %></span>
+          </div>
+          <div class="shop-card-footer">
+            <span class="shop-price">$<%= product.price %></span>
+            <div class="shop-actions">
+              <button class="add-to-cart-btn" data-product-id="<%= product.id %>" data-product-name="<%= product.name %>">
+                Add to Cart
+              </button>
+              <span class="shop-cta">View →</span>
+            </div>
+          </div>
+        </div>
+      </a>
+    <% }) %>
+    </div>
+  <% } %>
+</section>
+
+<script>
+// Setup event listeners when DOM is ready
+document.addEventListener('DOMContentLoaded', function() {
+  const buttons = document.querySelectorAll('.add-to-cart-btn');
+  buttons.forEach(button => {
+    button.addEventListener('click', function(e) {
+      e.preventDefault();
+      const productId = this.getAttribute('data-product-id');
+      const productName = this.getAttribute('data-product-name');
+      addToCart(productId, productName, this);
+    });
+  });
+});
+
+async function addToCart(productId, productName, buttonElement) {
+  console.log('addToCart called with:', productId, productName);
+
+  // Save original button state
+  const originalText = buttonElement.textContent;
+  buttonElement.textContent = 'Adding...';
+  buttonElement.disabled = true;
+  buttonElement.style.opacity = '0.7';
+
+  try {
+    console.log('Making fetch request to:', `/cart/add/${productId}`);
+    const response = await fetch(`/cart/add/${productId}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ quantity: 1 }),
+      credentials: 'same-origin'
+    });
+
+    console.log('Response status:', response.status);
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const result = await response.json();
+    console.log('Response result:', result);
+
+    if (result.success) {
+      showNotification(`${productName} added to cart!`, 'success');
+      updateCartCount(result.itemCount);
+      
+      // Show success by changing button appearance
+      buttonElement.textContent = '✓ Added!';
+      buttonElement.style.backgroundColor = '#28a745';
+      
+      // Reset button after 2 seconds
+      setTimeout(() => {
+        buttonElement.textContent = originalText;
+        buttonElement.disabled = false;
+        buttonElement.style.opacity = '1';
+        buttonElement.style.backgroundColor = '';
+      }, 2000);
+    } else {
+      showNotification('Error adding to cart', 'error');
+      buttonElement.textContent = originalText;
+      buttonElement.disabled = false;
+      buttonElement.style.opacity = '1';
+    }
+  } catch (error) {
+    console.error('Error adding to cart:', error);
+    showNotification('Error adding to cart: ' + error.message, 'error');
+    buttonElement.textContent = originalText;
+    buttonElement.disabled = false;
+    buttonElement.style.opacity = '1';
+  }
+}
+
+function showNotification(message, type) {
+  // Remove existing notifications
+  const existing = document.querySelector('.notification');
+  if (existing) existing.remove();
+
+  // Create new notification
+  const notification = document.createElement('div');
+  notification.className = `notification ${type}`;
+  notification.textContent = message;
+  notification.style.fontSize = '16px';
+  notification.style.padding = '15px 20px';
+
+  document.body.appendChild(notification);
+
+  // Auto remove after 5 seconds (increased from 3)
+  setTimeout(() => {
+    notification.remove();
+  }, 5000);
+}
+
+function updateCartCount(count) {
+  // This will be implemented when we add cart icon to nav
+  console.log('Cart count:', count);
+}
+</script>
+
+<!-- Floating Cart Button -->
+<div class="floating-cart-btn">
+  <a href="/cart" class="cart-float-link">
+    <span class="cart-icon">🛒</span>
+    <span class="cart-text">View Cart</span>
+  </a>
+</div>

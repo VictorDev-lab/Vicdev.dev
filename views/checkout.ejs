@@ -1,0 +1,205 @@
+<section class="checkout-section">
+  <div class="checkout-container">
+    <h1>📦 Order Checkout</h1>
+
+    <!-- Progress Indicator -->
+    <div class="checkout-progress">
+      <div class="progress-step active">
+        <div class="step-number">✓</div>
+        <div class="step-label">Cart</div>
+      </div>
+      <div class="progress-connector"></div>
+      <div class="progress-step active">
+        <div class="step-number">2</div>
+        <div class="step-label">Info</div>
+      </div>
+      <div class="progress-connector"></div>
+      <div class="progress-step">
+        <div class="step-number">3</div>
+        <div class="step-label">Confirm</div>
+      </div>
+    </div>
+
+    <div class="checkout-content">
+      <!-- Order Summary -->
+      <div class="order-summary">
+        <h2>Order Summary</h2>
+        <div class="checkout-items">
+          <% cartItems.forEach(item => { %>
+            <div class="checkout-item">
+              <div class="checkout-item-image">
+                <% if (item.image_url) { %>
+                  <img src="<%= item.image_url %>" alt="<%= item.name %>"
+                       onerror="this.onerror=null;this.style.display='none';this.parentNode.innerHTML='<div class=\'checkout-placeholder\'>⌨️</div>'" />
+                <% } else { %>
+                  <div class="checkout-placeholder">⌨️</div>
+                <% } %>
+              </div>
+              <div class="checkout-item-details">
+                <h4><%= item.name %></h4>
+                <p><%= item.type %> • <%= item.sound_profile %></p>
+                <p><%= item.quantity %> × $<%= item.price.toFixed(2) %></p>
+              </div>
+              <div class="checkout-item-total">
+                $<%= (item.price * item.quantity).toFixed(2) %>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+
+        <div class="checkout-total">
+          <h3>Total: $<%= total.toFixed(2) %></h3>
+        </div>
+      </div>
+
+      <!-- Checkout Form -->
+      <div class="checkout-form">
+        <h2>Shipping Info</h2>
+
+        <!-- Error Display -->
+        <div id="errorContainer" class="error-container" style="display: none;"></div>
+
+        <form id="checkoutForm">
+          <div class="form-group">
+            <label for="customer_name">Full Name *</label>
+            <input type="text" id="customer_name" name="customer_name" placeholder="John Doe" required minlength="2" maxlength="100" />
+            <small class="form-error" id="nameError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="customer_email">Email Address *</label>
+            <input type="email" id="customer_email" name="customer_email" placeholder="john@example.com" required />
+            <small class="form-error" id="emailError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="customer_address">Shipping Address *</label>
+            <textarea id="customer_address" name="customer_address" required minlength="5" maxlength="500"
+                      placeholder="123 Main Street&#10;New York, NY 10001&#10;United States"></textarea>
+            <small class="form-error" id="addressError"></small>
+          </div>
+
+          <div class="checkout-actions">
+            <button type="submit" class="place-order-btn">
+              Place Order
+            </button>
+            <a href="/cart" class="btn-secondary">← Back to Cart</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Order Success Modal -->
+<div id="orderSuccessModal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>🎉 Order Placed!</h2>
+    </div>
+    <div class="modal-body">
+      <p>Thank you for your order! Your keyboard gear is on the way.</p>
+      <p>We'll send you a confirmation email shortly.</p>
+      <p><strong>Order #<span id="orderId"></span></strong></p>
+    </div>
+    <div class="modal-footer">
+      <a href="/shop" class="btn-primary">Continue Shopping</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const checkoutForm = document.getElementById('checkoutForm');
+const errorContainer = document.getElementById('errorContainer');
+const submitBtn = document.querySelector('.place-order-btn');
+
+// Clear errors when user types
+['customer_name', 'customer_email', 'customer_address'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    clearFieldError(id);
+  });
+});
+
+function clearFieldError(fieldId) {
+  const errorEl = document.getElementById(fieldId + 'Error');
+  if (errorEl) errorEl.textContent = '';
+}
+
+function clearErrors() {
+  errorContainer.innerHTML = '';
+  errorContainer.style.display = 'none';
+  ['nameError', 'emailError', 'addressError'].forEach(id => {
+    document.getElementById(id).textContent = '';
+  });
+}
+
+function displayErrors(errors) {
+  clearErrors();
+  let errorHtml = '<div class="error-list"><strong>Please fix the following errors:</strong><ul>';
+
+  errors.forEach(error => {
+    errorHtml += `<li>${error}</li>`;
+
+    // Track which field error
+    if (error.includes('name')) {
+      document.getElementById('nameError').textContent = error;
+    } else if (error.includes('email') || error.includes('Email')) {
+      document.getElementById('emailError').textContent = error;
+    } else if (error.includes('address') || error.includes('Address')) {
+      document.getElementById('addressError').textContent = error;
+    }
+  });
+
+  errorHtml += '</ul></div>';
+  errorContainer.innerHTML = errorHtml;
+  errorContainer.style.display = 'block';
+  errorContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+checkoutForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  clearErrors();
+
+  const formData = new FormData(e.target);
+  const originalText = submitBtn.textContent;
+
+  submitBtn.textContent = '⏳ Processing...';
+  submitBtn.disabled = true;
+
+  try {
+    const response = await fetch('/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(formData))
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      document.getElementById('orderId').textContent = result.orderId;
+      document.getElementById('orderSuccessModal').style.display = 'flex';
+
+      // Reset form
+      checkoutForm.reset();
+      clearErrors();
+    } else if (result.errors && Array.isArray(result.errors)) {
+      displayErrors(result.errors);
+    } else {
+      displayErrors([result.error || 'An unexpected error occurred. Please try again.']);
+    }
+  } catch (error) {
+    console.error('Checkout error:', error);
+    displayErrors(['Network error. Please check your connection and try again.']);
+  } finally {
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
+  }
+});
+
+// Close modal when clicking outside
+document.getElementById('orderSuccessModal').addEventListener('click', (e) => {
+  if (e.target.id === 'orderSuccessModal') {
+    window.location.href = '/shop';
+  }
+});
+</script>

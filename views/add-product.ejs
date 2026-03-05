@@ -1,0 +1,116 @@
+<section class="admin-section">
+  <div class="admin-card">
+    <h1>Add New Product</h1>
+    <p class="admin-subtitle">Add a keyboard, switch, or accessory to the shop.</p>
+
+    <% if (typeof success !== 'undefined' && success) { %>
+      <div class="admin-toast">✅ Product added successfully!</div>
+    <% } %>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="admin-error">❌ <%= error %></div>
+    <% } %>
+
+    <form method="POST" class="admin-form" enctype="multipart/form-data" id="productForm">
+      <div class="form-group">
+        <label for="name">Product Name * <span class="char-count"><span id="nameCount">0</span>/100</span></label>
+        <input id="name" name="name" placeholder="e.g. Gateron Oil King" 
+               value="<%= typeof formData !== 'undefined' && formData.name ? formData.name : '' %>"
+               required minlength="3" maxlength="100" />
+        <small class="form-help">Minimum 3 characters</small>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="type">Type *</label>
+          <select id="type" name="type" required>
+            <option value="">-- Select Type --</option>
+            <option value="Switch" <% if (typeof formData !== 'undefined' && formData.type === 'Switch') { %>selected<% } %>>Switch</option>
+            <option value="Case" <% if (typeof formData !== 'undefined' && formData.type === 'Case') { %>selected<% } %>>Case</option>
+            <option value="Keycaps" <% if (typeof formData !== 'undefined' && formData.type === 'Keycaps') { %>selected<% } %>>Keycaps</option>
+            <option value="Stabilizer" <% if (typeof formData !== 'undefined' && formData.type === 'Stabilizer') { %>selected<% } %>>Stabilizer</option>
+            <option value="PCB" <% if (typeof formData !== 'undefined' && formData.type === 'PCB') { %>selected<% } %>>PCB</option>
+            <option value="Accessory" <% if (typeof formData !== 'undefined' && formData.type === 'Accessory') { %>selected<% } %>>Accessory</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="price">Price ($) *</label>
+          <input id="price" name="price" type="number" min="0.01" step="0.01" max="99999" 
+                 value="<%= typeof formData !== 'undefined' && formData.price ? formData.price : '' %>"
+                 placeholder="0" required />
+          <small class="form-help">Must be between $0.01 and $99,999</small>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="sound_profile">Sound Profile * <span class="char-count"><span id="soundCount">0</span>/50</span></label>
+          <input id="sound_profile" name="sound_profile" 
+                 value="<%= typeof formData !== 'undefined' && formData.sound_profile ? formData.sound_profile : '' %>"
+                 placeholder="e.g. Thocky, Clicky, Silent" 
+                 required minlength="1" maxlength="50" />
+        </div>
+        <div class="form-group">
+          <label for="layout_support">Layout Support * <span class="char-count"><span id="layoutCount">0</span>/50</span></label>
+          <input id="layout_support" name="layout_support" 
+                 value="<%= typeof formData !== 'undefined' && formData.layout_support ? formData.layout_support : '' %>"
+                 placeholder="e.g. 65%, TKL, All Layouts" 
+                 required minlength="1" maxlength="50" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="image">Product Image (optional)</label>
+        <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+        <small class="form-help">JPG, PNG, WebP, or GIF • Max 5MB</small>
+      </div>
+
+      <div class="form-group">
+        <label for="image_url">Image URL (alternative)</label>
+        <input id="image_url" name="image_url" 
+               value="<%= typeof formData !== 'undefined' && formData.image_url ? formData.image_url : '' %>"
+               placeholder="/images/product.jpg" />
+        <small class="form-help">Use file upload or image URL, not both</small>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description * <span class="char-count"><span id="descCount">0</span>/1000</span></label>
+        <textarea id="description" name="description" rows="4" required 
+                  minlength="10" maxlength="1000"
+                  placeholder="Describe the product..."><%= typeof formData !== 'undefined' && formData.description ? formData.description : '' %></textarea>
+        <small class="form-help">Minimum 10 characters</small>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="admin-submit">✅ Add Product</button>
+        <a href="/shop" class="admin-cancel">← Back to Shop</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+// Character counters
+document.getElementById('name').addEventListener('input', (e) => {
+  document.getElementById('nameCount').textContent = e.target.value.length;
+});
+
+document.getElementById('sound_profile').addEventListener('input', (e) => {
+  document.getElementById('soundCount').textContent = e.target.value.length;
+});
+
+document.getElementById('layout_support').addEventListener('input', (e) => {
+  document.getElementById('layoutCount').textContent = e.target.value.length;
+});
+
+document.getElementById('description').addEventListener('input', (e) => {
+  document.getElementById('descCount').textContent = e.target.value.length;
+});
+
+// Form validation
+document.getElementById('productForm').addEventListener('submit', (e) => {
+  const submitBtn = document.querySelector('.admin-submit');
+  submitBtn.disabled = true;
+  submitBtn.textContent = '⏳ Adding...';
+});
+</script>

@@ -5,103 +5,158 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Victor Dev</title>
 
-  <!-- Link your stylesheet  -->
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
 
-  <!-- Your existing content here...  -->
-  <header class="site-header">
-    <div class="hero">
-      <h1>Victor Dev</h1>
-      <p>Full Stack Developer &amp; Creative Technologist</p>
-      <p>Have Fun</p>
-    </div>
-  </header>
+<header class="site-header">
+  <div class="hero">
+    <h1>Victor Dev</h1>
+    <p>Full Stack Developer & Creative Technologist</p>
+    <p>Have Fun</p>
+  </div>
+</header>
 
-  <!-- Dashboard Boxes  -->
-  <section class="dashboard-grid">
-    <!-- Stocks  -->
-    <div class="dashboard-box">
-      <h3>📈 Check My Stock Portfolio</h3>
-      <p>Track my investment portfolio performance.</p>
-      <a href="/stocks" class="card-link">Explore Stocks →</a>
-    </div>
-    <!-- Weather  -->
-    <div class="dashboard-box">
-      <h3>⛅ Local Weather</h3>
-      <div class="weather-data">
-        <div class="weather-loading">
-          <div class="weather-spinner"></div>
-          <p>Loading weather...</p>
-        </div>
+<!-- Dashboard -->
+<section class="dashboard-grid">
+
+  <div class="dashboard-box">
+    <h3>📈 Check My Stock Portfolio</h3>
+    <p>Track my investment portfolio performance.</p>
+    <a href="/stocks" class="card-link">Explore Stocks →</a>
+  </div>
+
+  <div class="dashboard-box">
+    <h3>⛅ Local Weather</h3>
+    <div class="weather-data">
+      <div class="weather-loading">
+        <div class="weather-spinner"></div>
+        <p>Loading weather...</p>
       </div>
     </div>
-    <!-- Crypto  -->
-    <div class="dashboard-box">
-      <h3>₿ Crypto Investments</h3>
-      <p>
-        Fully machine‑driven investments.<br>
-        Automated buy/sell signals, AI integration coming soon.
-      </p>
-      <a href="/crypto" class="card-link">View Crypto →</a>
+  </div>
+
+  <div class="dashboard-box">
+    <h3>₿ Crypto Investments</h3>
+    <p>
+      Fully machine-driven investments.<br>
+      Automated buy/sell signals, AI integration coming soon.
+    </p>
+    <a href="/crypto" class="card-link">View Crypto →</a>
+  </div>
+
+</section>
+
+
+<!-- Projects -->
+<section class="projects page-section">
+
+  <div class="project-card">
+    <h3>⌨️ Custom Keyboards</h3>
+
+    <p class="project-description">
+      Mechanical keyboards are a hobby of mine. I enjoy building boards with
+      different switches like Oil Kings, experimenting with thocky sound
+      profiles, and layouts like 65% and TKL.
+    </p>
+
+    <div class="project-links">
+      <a href="/shop" class="card-link">Open Shop →</a>
+      <a href="https://wiki.geekhack.org/index.php?title=GeekHackWiki" target="_blank">
+        Keyboard Wiki →
+      </a>
     </div>
+  </div>
+
+  <div class="project-card">
+    <h3>💡 Drone</h3>
+    <p>Future project: Drone</p>
+    <a href="https://www.instructables.com/DIY-FPV-Racing-Drone/" target="_blank">
+      Read more →
+    </a>
+  </div>
+
+  <div class="project-card">
+    <h3>💡 Smart Mirror</h3>
+    <p>
+      I personally think this is super cool, and with today’s tech it shouldn’t
+      be a problem to build your own.
+    </p>
+
+    <a href="https://www.raspberrypi.com/tutorials/how-to-build-a-super-slim-smart-mirror/" target="_blank">
+      Learn more →
+    </a>
+  </div>
+
+</section>
+
+
+<!-- Skills -->
+<section class="skills page-section">
+  <h2>Skills</h2>
+
+  <ul>
+    <li>JavaScript</li>
+    <li>Node.js</li>
+    <li>Express</li>
+    <li>EJS</li>
+    <li>HTML / CSS</li>
+  </ul>
+
+</section>
+
+<section class="donation-section page-section">
+
+  <h2>Support My Work</h2>
+  <p class="donation-text">
+    If you enjoy my projects, consider supporting me 💙
+  </p>
+
+  <div class="qr-codes-container">
+    <!-- Wishlist -->
+    <div class="qr-code-item">
+      <h3>Gift Wishlist</h3>
+      <a href="https://onskeskyen.dk/nb/wishlists/8zDC0dn6jX6vTX5F" target="_blank">
+        <img src="/images/image.png" alt="Wishlist QR Code" class="qr-code-img">
+      </a>
+      <p class="qr-label">Scan or click to view my wishlist</p>
+    </div>
+
+    <!-- PayPal -->
+    <div class="qr-code-item">
+      <h3>PayPal Donation</h3>
+      <a href="https://paypal.me/vicdev" target="_blank">
+        <img src="/images/wishlist-qr.jpg" alt="PayPal QR Code" class="qr-code-img">
+      </a>
+      <p class="qr-label">Donate via PayPal</p>
+    </div>
+  </div> <!-- close qr-codes-container -->
+
+</section> <!-- close donation-section -->
+
+<!-- Footer -->
+<footer class="site-footer page-section">
+
+  <section class="contact">
+    <h2>Let’s Work Together</h2>
+
+    <p>Email: vicdev19@gmail.com</p>
+
+    <p>
+      GitHub:
+      <a href="https://github.com/VictorDev-lab" target="_blank">
+        VictorDev-lab
+      </a>
+    </p>
   </section>
 
-  <!-- Projects  -->
-  <section class="projects page-section">
-    <h2>Projects</h2>
-    <div class="project-card">
-      <h3>💡 Keyboards</h3>
-      <p>Love to build Keyboards and if you're in need of one, check out my <a href="https://your-live-link.com" target="_blank">SHOP</a></p>
-      <p><a href="#" id="https://wiki.geekhack.org/index.php?title=GeekHackWiki">Read more about Keyboards →</a></p>
-    </div>
+  <p>© 2025 Victor Dev. All rights reserved.</p>
 
-    <div class="project-card">
-      <h3>💡 Drone</h3>
-      <p>Future project: Drone</p>
-      <ul>
-        <li><a href="https://www.instructables.com/DIY-FPV-Racing-Drone/">Read more about Drone →</a></li>
-      </ul>
-    </div>
+</footer>
 
-    <div class="project-card">
-      <h3>💡 Smart Mirror</h3>
-      <p>I personally think this is super cool, and with today’s tech it shouldn’t be a problem to build your own.</p>
-      <ul>
-        <li><a href="https://www.raspberrypi.com/tutorials/how-to-build-a-super-slim-smart-mirror/">Read more about Mirrors i guess. →</a></li>
-      </ul>
-    </div>
-  </section>
 
-  <!-- Skills  -->
-  <section class="skills page-section">
-    <h2>Skills</h2>
-    <ul>
-      <li>JavaScript</li>
-      <li>Node.js</li>
-      <li>Express</li>
-      <li>EJS</li>
-      <li>HTML/CSS</li>
-    </ul>
-  </section>
-  
-<a href="https://onskeskyen.dk/nb/wishlists/8zDC0dn6jX6vTX5F" target="_blank">
-    <img src="/files/image.png" alt="Ønskeskyen QR-kode" style="width:200px;">
-</a>
-  <!-- Contact Footer  -->
-  <footer class="site-footer page-section">
-    <section class="contact">
-      <h2>Let’s Work Together</h2>
-      <p>Email: vicdev19@gmail.com</p>
-      <p>GitHub: <a href="https://github.com/VictorDev-lab" target="_blank">VictorDev-lab</a></p>
-    </section>
-    <p>© 2025 Victor Dev. All rights reserved.</p>
-  </footer>
-
-  <!-- Scripts  -->
-  <script src="/wheather.js" defer></script>
-  <script src="/about.js" defer></script>
+<script src="/wheather.js" defer></script>
+<script src="/about.js" defer></script>
 
 </body>
 </html>
