@@ -1,35 +1,225 @@
-<section class="page-section">
-  <h1>Market Snapshot</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Very Serious Investor Page</title>
 
-  <div class="stocks-grid">
-    <div class="tv-box">
-      <div id="tv-eqnr"></div>
-    </div>
-    <div class="tv-box">
-      <div id="tv-lmt"></div>
-    </div>
-    <div class="tv-box">
-      <div id="tv-phg"></div>
-    </div>
-  </div>
-</section>
+<style>
+body{
+font-family:'Segoe UI',sans-serif;
+background:#fdf8f5;
+color:#5c3a21;
+margin:0;
+padding:0 1rem;
+}
 
-<script src="https://s3.tradingview.com/tv.js"></script>
+.page{
+max-width:1100px;
+margin:auto;
+padding:2rem 0;
+}
+
+.box{
+background:white;
+padding:1.5rem;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.06);
+margin-bottom:1.5rem;
+}
+
+.hero{
+background:#fff3e0;
+text-align:center;
+}
+
+button{
+background:#d8a373;
+border:none;
+padding:10px 16px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+button:hover{
+opacity:0.9;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:1rem;
+}
+
+.stock{
+background:#fff3e0;
+padding:1rem;
+border-radius:8px;
+}
+
+.fake-portfolio{
+font-size:1.3rem;
+font-weight:bold;
+margin-top:10px;
+}
+
+.fun{
+font-size:1.2rem;
+text-align:center;
+}
+
+small{
+color:#a05b2c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<div class="box hero">
+<h1>📈 Very Serious Investor Website</h1>
+<p>
+Welcome to the most serious financial research platform on the internet.
+(Probably made while drinking coffee and pretending to understand stocks.)
+</p>
+</div>
+
+<div class="box">
+<h2>🧠 What is a Stock?</h2>
+
+<p>
+A stock means you own a tiny piece of a company.
+</p>
+
+<p>
+If the company does well → price goes up 📈  
+If the company does badly → price goes down 📉  
+If the CEO tweets something weird → nobody knows.
+</p>
+
+<p>
+Long term investors usually:
+</p>
+
+<ul>
+<li>Buy regularly</li>
+<li>Ignore daily noise</li>
+<li>Drink coffee ☕</li>
+<li>Wait many years</li>
+</ul>
+
+</div>
+
+<div class="box">
+<h2>🎲 Random Investor Wisdom</h2>
+
+<div class="fun" id="wisdom">
+Loading wisdom...
+</div>
+
+<br>
+
+<button onclick="newWisdom()">Give me wisdom</button>
+
+</div>
+
+<div class="box">
+<h2>🧪 Fake Portfolio Simulator</h2>
+
+<p>
+Press the button to simulate your investment skills.
+</p>
+
+<button onclick="invest()">Invest $10</button>
+
+<div class="fake-portfolio">
+Portfolio value: $<span id="money">10</span>
+</div>
+
+<small>(100% scientifically inaccurate)</small>
+
+</div>
+
+<div class="box">
+<h2>📊 Example Stocks</h2>
+
+<div class="grid">
+
+<div class="stock">
+<b>EQNR</b><br>
+Energy company from Norway.<br>
+Sometimes oil money = dividends.
+</div>
+
+<div class="stock">
+<b>AAPL</b><br>
+Makes iPhones and a lot of money.
+</div>
+
+<div class="stock">
+<b>MSFT</b><br>
+Windows, Xbox, Cloud, AI… basically everything.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
 <script>
-  function loadMini(symbol, container) {
-    new TradingView.MiniWidget({
-      symbol: symbol,
-      container_id: container,
-      locale: "en",
-      dateRange: "12M",
-      colorTheme: "dark",
-      isTransparent: true,
-      autosize: true,
-      largeChartUrl: ""
-    });
-  }
 
-  loadMini("NYSE:EQNR", "tv-eqnr");
-  loadMini("NYSE:LMT", "tv-lmt");
-  loadMini("NYSE:PHG", "tv-phg");
+const wisdoms = [
+
+"Time in the market beats timing the market.",
+
+"Buy when others panic. Sell when you panic.",
+
+"If you check your stocks every 5 minutes you will become crazy.",
+
+"Most investors lose to index funds.",
+
+"Dividends feel like free money but they aren't.",
+
+"Never invest grocery money.",
+
+"Compounding is basically financial magic.",
+
+"Red days build character."
+
+];
+
+function newWisdom(){
+
+const random = wisdoms[Math.floor(Math.random()*wisdoms.length)];
+
+document.getElementById("wisdom").innerText = random;
+
+}
+
+newWisdom();
+
+
+let value = 10;
+
+function invest(){
+
+let change = (Math.random()*6)-3;
+
+value += change;
+
+if(value < 0){
+value = 0;
+}
+
+document.getElementById("money").innerText = value.toFixed(2);
+
+}
+
 </script>
+
+</body>
+</html>

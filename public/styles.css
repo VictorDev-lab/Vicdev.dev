@@ -1202,7 +1202,7 @@ h2 {
   box-shadow: 0 6px 20px rgba(207, 119, 37, 0.4);
   background: linear-gradient(135deg, #a85c3a 0%, #85453d 100%);
 }
-}
+
 
 /* ================================
    CHECKOUT STYLES
@@ -1569,7 +1569,7 @@ h2 {
     transform: translateY(0);
   }
 }
-}
+
 
 /* Modal Styles */
 .modal {
@@ -2274,3 +2274,48 @@ width:160px;
 height:auto;
 border-radius:10px;
 }
+
+/* Stocks page */
+.stocks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.tv-box {
+  background: #fff8f2;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.stock-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 2rem;
+  background: #fff8f2;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.stock-table th,
+.stock-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e0d4c8;
+}
+
+.stock-table th {
+  background: #d8a373;
+  color: white;
+  font-weight: bold;
+}
+
+.stock-table tr:hover {
+  background: #f3e5dc;
+}
+
+-----------------------------------------------------------------------------------
