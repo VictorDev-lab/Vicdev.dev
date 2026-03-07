@@ -2254,3 +2254,23 @@ a:hover::after {
 .form-help {
   animation: fadeIn 0.5s ease;
 }
+
+
+/* Crypto page */
+.qr-row{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.qr-item{
+text-align:center;
+}
+
+.qr-item img{
+width:160px;
+height:auto;
+border-radius:10px;
+}
